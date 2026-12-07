@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Monitor</title>
+    <!-- Picks the palette before the first paint. CF-Server-Monitor serves the
+         theme itself, so a root-level boot.js is not proxied; inline code is
+         allowed by its CSP. -->
+    <script>
+      (function () {
+        var system = matchMedia("(prefers-color-scheme: dark)").matches;
+        var dark = system;
+        try {
+          var saved = localStorage.getItem("theme");
+          var mode = localStorage.getItem("winter-trio:mode");
+          dark = saved ? saved === "dark" : mode === "dark" || (mode !== "light" && system);
+        } catch (e) {}
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

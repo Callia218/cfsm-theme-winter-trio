@@ -1,0 +1,415 @@
+/* Scan this app's own source and nothing else. Tailwind's automatic detection
+   walks the whole repository, turning a word in an unrelated file into a utility
+   class in the shipped stylesheet. */
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "../src/App.tsx";
+@source "../src/components";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Xuan paper, pine-soot ink, and cinnabar seal red (宣纸、松烟浓淡墨、朱砂印泥):
+   Warm handmade paper background, deep pine-soot ink typography, bamboo-jade
+   online indicator, mineral blue & cinnabar traffic tones, and cinnabar red
+   solely for seals and alerts. */
+:root {
+  color-scheme: light;
+  --radius: 0.5rem;
+  --background: #f6f2e8;
+  --foreground: #1e1d1a;
+  --card: #fbf8f1;
+  --card-foreground: #1e1d1a;
+  --popover: #fdfaf4;
+  --primary: #1e1d1a;
+  --primary-foreground: #fbf8f1;
+  --secondary: #ece6d8;
+  --secondary-foreground: #1e1d1a;
+  --muted: #ece6d8;
+  --muted-foreground: #635e54;
+  --accent: #e7e0d0;
+  --accent-foreground: #1e1d1a;
+  --border: rgb(38 35 28 / 12%);
+  --ring: #9b9384;
+  --hot: #b5382a;
+  --destructive: #b5382a;
+  --warn: #946319;
+  --online: #4a6b4e;
+  --offline: #8c8578;
+  /* Charts: mineral ink & traditional Chinese pigments (花青、朱磦、藤黄、竹青、黛紫). */
+  --ink: #34312c;
+  --rx: #3d6478;
+  --tx: #b54a35;
+  --chart-1: #3d6478;
+  --chart-2: #b54a35;
+  --chart-3: #9c7420;
+  --chart-4: #4f7354;
+  --chart-5: #786796;
+  --marker: #b5382a;
+  /* Subtle corner bracket stroke for classical ink-scroll cards. */
+  --corner-ink: rgb(38 35 28 / 26%);
+  --corner-ink-hover: rgb(181 56 42 / 55%);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #141513;
+  --foreground: #ece7dc;
+  --card: #1c1d1a;
+  --card-foreground: #ece7dc;
+  --popover: #232420;
+  --primary: #ece7dc;
+  --primary-foreground: #191a17;
+  --secondary: #272824;
+  --secondary-foreground: #ece7dc;
+  --muted: #272824;
+  --muted-foreground: #9d988c;
+  --accent: #2c2d28;
+  --accent-foreground: #ece7dc;
+  --border: rgb(236 231 220 / 11%);
+  --ring: #7c776b;
+  --hot: #d86452;
+  --destructive: #d86452;
+  --warn: #d4a85a;
+  --online: #7ca382;
+  --offline: #7c786e;
+  --ink: #dad4c8;
+  --rx: #7fa6bd;
+  --tx: #d87a66;
+  --chart-1: #7fa6bd;
+  --chart-2: #d87a66;
+  --chart-3: #d9b263;
+  --chart-4: #88b08d;
+  --chart-5: #a899cf;
+  --marker: #d86452;
+  --corner-ink: rgb(236 231 220 / 22%);
+  --corner-ink-hover: rgb(216 100 82 / 55%);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 3px);
+  --radius-md: calc(var(--radius) - 1px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 3px);
+  --font-mono: var(--mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-hot: var(--hot);
+  --color-warn: var(--warn);
+  --color-online: var(--online);
+  --color-offline: var(--offline);
+  --color-ink: var(--ink);
+  --color-rx: var(--rx);
+  --color-tx: var(--tx);
+  --color-marker: var(--marker);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  /* Reserve the scrollbar's width on every page: without it, leaving a route
+     whose content exceeds the fold widens the page. */
+  html { scrollbar-gutter: stable; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "palt";
+  }
+  /* Subtle Xuan-paper fiber grain laid across the entire page with zero
+     network cost, giving light paper and dark ink stone a tactile feel. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.036;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+  .dark body::before {
+    opacity: 0.026;
+  }
+  ::selection { background: color-mix(in srgb, var(--marker) 20%, transparent); }
+}
+
+/* Every figure is set in tabular monospace so live numbers never jitter.
+   Display headings & seals use a classical Chinese Song/Serif stack. */
+:root {
+  --mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "FangSong", "SimSun", Georgia, serif;
+}
+
+.font-serif-ink {
+  font-family: var(--serif);
+}
+
+/* Classical Xuan-paper card: subtle inset double-border and delicate four-corner
+   scroll brackets drawn via background gradients (zero extra DOM nodes). */
+.ink-card {
+  position: relative;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--background) 65%, transparent),
+    0 1px 2px rgb(24 22 18 / 4%);
+  background-image:
+    linear-gradient(var(--corner-ink), var(--corner-ink)),
+    linear-gradient(var(--corner-ink), var(--corner-ink)),
+    linear-gradient(var(--corner-ink), var(--corner-ink)),
+    linear-gradient(var(--corner-ink), var(--corner-ink)),
+    linear-gradient(var(--corner-ink), var(--corner-ink)),
+    linear-gradient(var(--corner-ink), var(--corner-ink)),
+    linear-gradient(var(--corner-ink), var(--corner-ink)),
+    linear-gradient(var(--corner-ink), var(--corner-ink));
+  background-size:
+    7px 1px, 1px 7px,
+    7px 1px, 1px 7px,
+    7px 1px, 1px 7px,
+    7px 1px, 1px 7px;
+  background-position:
+    left 4px top 4px, left 4px top 4px,
+    right 4px top 4px, right 4px top 4px,
+    left 4px bottom 4px, left 4px bottom 4px,
+    right 4px bottom 4px, right 4px bottom 4px;
+  background-repeat: no-repeat;
+  transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+
+.ink-card[role="button"]:hover {
+  --corner-ink: var(--corner-ink-hover);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--background) 55%, transparent),
+    0 4px 14px -6px rgb(24 22 18 / 12%);
+}
+
+.dark .ink-card {
+  box-shadow:
+    inset 0 0 0 1px rgb(255 250 240 / 3%),
+    0 1px 3px rgb(0 0 0 / 26%);
+}
+
+.dark .ink-card[role="button"]:hover {
+  box-shadow:
+    inset 0 0 0 1px rgb(255 250 240 / 5%),
+    0 6px 18px -6px rgb(0 0 0 / 48%);
+}
+
+/* Cinnabar seal stamp (朱砂方印): compact carved seal accent for notices, headings,
+   and offline marks. */
+.ink-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.2rem;
+  height: 1.2rem;
+  padding-inline: 0.2rem;
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--marker) 78%, transparent);
+  background: color-mix(in srgb, var(--marker) 10%, transparent);
+  color: var(--marker);
+  font-family: var(--serif);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--marker) 18%, transparent);
+}
+
+.ink-seal-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.15rem;
+  height: 1.15rem;
+  padding-inline: 0.22rem;
+  border-radius: 3px;
+  background: var(--marker);
+  color: var(--card);
+  font-family: var(--serif);
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--card) 30%, transparent);
+}
+
+/* Ink-wash hairline rule fading gracefully at the ends like a brush stroke. */
+.ink-divider {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border) 12%, var(--border) 88%, transparent);
+}
+
+/* Vertical calligraphy inscription column (竖排画卷题跋). */
+.ink-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+/* The CPU chart takes keyboard focus for its cursor (detail/Plot.tsx); a click
+   leaves no focus box round the plot, keyboard focus a quiet ring. */
+.plot:focus:not(:focus-visible) {
+  outline: none;
+}
+.plot:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--ring) 50%, transparent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.tnum {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  word-spacing: -0.25em;
+}
+
+/* The ink-wash bamboo painting at the head of the page: sits behind the header
+   and overview, dissolving seamlessly into the Xuan paper along its bottom edge. */
+.bamboo,
+.scene-still-bamboo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 110px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 110px), transparent);
+}
+
+@media (forced-colors: active) {
+  .bamboo,
+  .scene-still-bamboo,
+  body::before { display: none; }
+}
+
+/* Text over the ink painting carries a soft Xuan-paper halo so live telemetry
+   figures remain crisp whenever a bamboo leaf drifts behind them. */
+.scene-band [data-ink-dim] {
+  text-shadow: 0 0 3px var(--background), 0 0 8px var(--background), 0 0 14px var(--background);
+}
+
+/* The palette change (lib/palette.ts): every colour token is registered as a
+   colour, so while `.palette-fade` is on the root they blend from light paper
+   to dark ink stone in one ease-in-out sine, the bamboo painting blending in step. */
+@property --background { syntax: "<color>"; inherits: true; initial-value: #f6f2e8; }
+@property --foreground { syntax: "<color>"; inherits: true; initial-value: #1e1d1a; }
+@property --card { syntax: "<color>"; inherits: true; initial-value: #fbf8f1; }
+@property --card-foreground { syntax: "<color>"; inherits: true; initial-value: #1e1d1a; }
+@property --popover { syntax: "<color>"; inherits: true; initial-value: #fdfaf4; }
+@property --primary { syntax: "<color>"; inherits: true; initial-value: #1e1d1a; }
+@property --primary-foreground { syntax: "<color>"; inherits: true; initial-value: #fbf8f1; }
+@property --secondary { syntax: "<color>"; inherits: true; initial-value: #ece6d8; }
+@property --secondary-foreground { syntax: "<color>"; inherits: true; initial-value: #1e1d1a; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: #ece6d8; }
+@property --muted-foreground { syntax: "<color>"; inherits: true; initial-value: #635e54; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #e7e0d0; }
+@property --accent-foreground { syntax: "<color>"; inherits: true; initial-value: #1e1d1a; }
+@property --border { syntax: "<color>"; inherits: true; initial-value: rgb(38 35 28 / 12%); }
+@property --ring { syntax: "<color>"; inherits: true; initial-value: #9b9384; }
+@property --hot { syntax: "<color>"; inherits: true; initial-value: #b5382a; }
+@property --destructive { syntax: "<color>"; inherits: true; initial-value: #b5382a; }
+@property --warn { syntax: "<color>"; inherits: true; initial-value: #946319; }
+@property --online { syntax: "<color>"; inherits: true; initial-value: #4a6b4e; }
+@property --offline { syntax: "<color>"; inherits: true; initial-value: #8c8578; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #34312c; }
+@property --rx { syntax: "<color>"; inherits: true; initial-value: #3d6478; }
+@property --tx { syntax: "<color>"; inherits: true; initial-value: #b54a35; }
+@property --chart-1 { syntax: "<color>"; inherits: true; initial-value: #3d6478; }
+@property --chart-2 { syntax: "<color>"; inherits: true; initial-value: #b54a35; }
+@property --chart-3 { syntax: "<color>"; inherits: true; initial-value: #9c7420; }
+@property --chart-4 { syntax: "<color>"; inherits: true; initial-value: #4f7354; }
+@property --chart-5 { syntax: "<color>"; inherits: true; initial-value: #786796; }
+@property --marker { syntax: "<color>"; inherits: true; initial-value: #b5382a; }
+:root.palette-fade {
+  transition-property: --background, --foreground, --card, --card-foreground, --popover, --primary, --primary-foreground, --secondary, --secondary-foreground, --muted, --muted-foreground, --accent, --accent-foreground, --border, --ring, --hot, --destructive, --warn, --online, --offline, --ink, --rx, --tx, --chart-1, --chart-2, --chart-3, --chart-4, --chart-5, --marker;
+  transition-duration: 560ms;
+  transition-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+}
+:root.palette-fade *:not(.scene-band) {
+  transition: none !important;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Between the list and a node page (App.tsx, swapPage): use normal source-over
+   compositing instead of the UA default `plus-lighter`, which flashes light
+   Xuan-paper scenes bright white under asymmetric curves. Holding `old` opaque
+   beneath `new` fading 0 -> 1 keeps luminance steady with zero header bounce. */
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes main-rise {
+  from {
+    transform: translateY(6px);
+  }
+}
+.route-main-enter {
+  animation: main-rise 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+:root.route-swap::view-transition-old(root),
+:root.route-swap::view-transition-new(root),
+:root.palette-swap::view-transition-old(root),
+:root.palette-swap::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+:root.route-swap::view-transition-old(root) {
+  animation: none;
+}
+:root.route-swap::view-transition-new(root) {
+  animation: vt-fade-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+:root.palette-swap::view-transition-old(root) {
+  animation: none;
+}
+:root.palette-swap::view-transition-new(root) {
+  animation: vt-fade-in 560ms cubic-bezier(0.37, 0, 0.63, 1) both;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
+  }
+}
+
+[role="menu"] {
+  transform-origin: top right;
+  animation: menu-in 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [role="menu"],
+  .route-main-enter {
+    animation: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms;
+  }
+}
