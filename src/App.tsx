@@ -26,14 +26,13 @@ import { cn } from "@/lib/utils"
 const DEFAULT_ICON =
   'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><g fill="%238a8a8a"><rect x="2" y="9" width="3" height="5" rx="1"/><rect x="6.5" y="5" width="3" height="9" rx="1"/><rect x="11" y="2" width="3" height="12" rx="1"/></g></svg>'
 
+// Under /assets/: CF-Server-Monitor proxies only index.html and /assets/*.
+const THEME_ICON = "/assets/favicon.svg"
 const ICON_LINK = document.querySelector<HTMLLinkElement>('link[rel="icon"]')
-const INITIAL_ICON = ICON_LINK?.getAttribute("href") ?? "/favicon.svg"
-// The hub stamps href="/favicon.svg" with the first 8 hex digits of the served
-// file's SHA-256 (`?v=ef49979d` for our public/favicon.svg). Any other digest
+const INITIAL_ICON = ICON_LINK?.getAttribute("href") ?? THEME_ICON
+// A hub may stamp the link's href with a cache-busting query. Any other value
 // means the operator uploaded a site icon in the panel, which stays as is.
-const HAS_SITE_ICON =
-  INITIAL_ICON !== "/favicon.svg" &&
-  !INITIAL_ICON.startsWith("/favicon.svg?v=ef49979d")
+const HAS_SITE_ICON = INITIAL_ICON !== THEME_ICON && !INITIAL_ICON.startsWith(`${THEME_ICON}?`)
 
 function syncFavicon(href: string) {
   if (!HAS_SITE_ICON && ICON_LINK && ICON_LINK.getAttribute("href") !== href) ICON_LINK.href = href
